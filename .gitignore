@@ -9,3 +9,6 @@ playwright-report/
 *.docx
 *.png
 *.txt
+forms/
+
+playwright/.auth/

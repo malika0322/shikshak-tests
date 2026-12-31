@@ -14,12 +14,19 @@ const forms: Record<string, (page: Page) => Promise<void>> = {
   'cas-rubric': async (page) => page.getByPlaceholder('e.g. Parts of a Plant').fill('Parts of a Plant'),
   worksheet: async () => {},
   'remedial-plan': async (page) => page.getByRole('textbox', { name: 'What is the lesson about?' }).fill('Fruits'),
+  'report-remarks': async (page) => {
+    const inputs = page.locator('main input:not([type="radio"]):not([type="checkbox"])');
+    if (await inputs.count()) await inputs.first().fill('1');
+    const textareas = page.locator('main textarea');
+    if (await textareas.count()) await textareas.first().fill('Needs support with fractions');
+  },
 };
 
 const docLang = [
   ['001', 'chapter-plan', 'English', 15], ['002', 'chapter-plan', 'नेपाली', 15],
   ['003', 'annual-plan', 'English', 25], ['004', 'annual-plan', 'नेपाली', 25],
   ['005', 'cas-rubric', 'English', 5], ['006', 'cas-rubric', 'नेपाली', 5],
+  ['007', 'report-remarks', 'English', 5], ['008', 'report-remarks', 'नेपाली', 5],
   ['009', 'worksheet', 'English', 5], ['010', 'worksheet', 'नेपाली', 5],
   ['011', 'remedial-plan', 'English', 5], ['012', 'remedial-plan', 'नेपाली', 5],
 ] as const;

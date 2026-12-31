@@ -3,8 +3,9 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "test:setup": "playwright test --config=e2e/playwright.config.ts --project=setup",
-    "test:worksheet": "playwright test --config=e2e/playwright.config.ts --project=chromium"
+    "test": "playwright test",
+    "test:smoke": "playwright test smoke",
+    "capture": "playwright test capture-forms"
   },
   "keywords": [],
   "author": "",
