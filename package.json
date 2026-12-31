@@ -1,0 +1,19 @@
+{
+  "name": "shikshak-tests",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test:setup": "playwright test --config=e2e/playwright.config.ts --project=setup",
+    "test:worksheet": "playwright test --config=e2e/playwright.config.ts --project=chromium"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "dotenv": "^18.0.10",
+    "jszip": "^3.10.2"
+  }
+}
