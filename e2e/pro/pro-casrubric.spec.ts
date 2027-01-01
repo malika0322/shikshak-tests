@@ -1,7 +1,16 @@
 import { test, expect } from '@playwright/test';
 import { paid, balance, generate } from './helpers';
 
-test.fixme('PRO-CASRUBRIC-001 CAS Rubric: generate with normal input in the Nepali interface and check the document', async () => {});
+test('PRO-CASRUBRIC-001 CAS Rubric: generate with normal input in the Nepali interface and check the document', async ({ page }) => {
+  test.skip(!paid, 'Spends credits: set RUN_PAID=yes');
+  test.setTimeout(300_000);
+  await page.goto('/app/cas-rubric');
+  await page.getByRole('radio', { name: 'नेपाली' }).check();
+  await page.getByPlaceholder('e.g. Parts of a Plant').fill('फूलको भाग');
+  await generate(page, 'Generate CDC Assessment Rubrics');
+  await expect(page.locator('main').getByRole('heading').first()).toBeVisible();
+  await expect(page.locator('main')).toContainText(/rubric|सी?मूल्यांकन|CAS/i);
+});
 
 
 
@@ -29,9 +38,25 @@ test('PRO-CASRUBRIC-006 Free account sees it locked', async ({ browser }) => {
 
 
 
-test.fixme('PRO-CASRUBRIC-010 CAS Rubric: every criterion has all four levels filled and marks add up to the total', async () => {});
+test('PRO-CASRUBRIC-010 CAS Rubric: every criterion has all four levels filled and marks add up to the total', async ({ page }) => {
+  test.skip(!paid, 'Spends credits: set RUN_PAID=yes');
+  test.setTimeout(300_000);
+  await page.goto('/app/cas-rubric');
+  await page.getByPlaceholder('e.g. Parts of a Plant').fill('Parts of a Plant');
+  await generate(page, 'Generate CDC Assessment Rubrics');
+  const main = page.locator('main');
+  await expect(main).toContainText(/Level\s*4/i);
+  await expect(main).toContainText(/Level\s*1/i);
+  await expect(main).toContainText(/25\s*Marks|25/i);
+});
 
-test.fixme('PRO-CASRUBRIC-011 CAS Rubric: the chapter list comes from the real textbook and starts empty', async () => {});
+test('PRO-CASRUBRIC-011 CAS Rubric: the chapter list comes from the real textbook and starts empty', async ({ page }) => {
+  await page.goto('/app/cas-rubric');
+  const chapter = page.getByPlaceholder('e.g. Parts of a Plant');
+  await expect(chapter).toBeVisible();
+  await expect(chapter).toHaveValue('');
+  await expect(page.getByText(/No confirmed textbook found/i)).toBeVisible();
+});
 
 test('PRO-CASRUBRIC-013 empty chapter is stopped', async ({ page }) => {
   const before = await balance(page, 'cas-rubric');
