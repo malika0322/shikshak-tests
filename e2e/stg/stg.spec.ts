@@ -69,9 +69,9 @@ test('STG-DFT-002 (Remedial part) draft survives a reload', async ({ page }) => 
 
 test('STG-EXP-004 print is white in dark mode', async ({ page }) => {
   test.skip(!DOC, 'Set DOC_URL');
-  await page.emulateMedia({ colorScheme: 'dark', media: 'print' });
   await page.goto(DOC!);
-  await expect(page.getByRole('button', { name: /download/i }).first()).toBeVisible();
+  await expect(page.getByLabel('Download options')).toBeVisible();
+  await page.emulateMedia({ colorScheme: 'dark', media: 'print' });
   await expect(page.locator('main')).toBeVisible();
   const colour = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
   expect(['rgb(255, 255, 255)', 'rgba(0, 0, 0, 0)']).toContain(colour);
